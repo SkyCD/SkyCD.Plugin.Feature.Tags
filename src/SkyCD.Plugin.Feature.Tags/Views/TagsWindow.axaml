@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SkyCD.Plugin.Feature.Tags.Views"
+        xmlns:models="using:SkyCD.Plugin.Feature.Tags.Models"
+        xmlns:sdk="clr-namespace:SkyCD.SDK.Models;assembly=SkyCD.SDK"
+        x:Class="SkyCD.Plugin.Feature.Tags.Views.TagsWindow"
+        x:DataType="vm:TagsDialogViewModel"
+        Title="{Binding Title}" Width="560" Height="480" MinWidth="500" MinHeight="440"
+        Classes="compact" WindowStartupLocation="CenterOwner">
+    <Grid Margin="{DynamicResource SkyWindowPadding}" ColumnDefinitions="*,*" RowDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource SkySpaceSm}" RowSpacing="{DynamicResource SkySpaceSm}">
+        <TextBlock Text="{Binding TagsLabel}" Classes="h2" />
+        <Grid Grid.Row="1" RowDefinitions="*,Auto,*,Auto" RowSpacing="{DynamicResource SkySpaceSm}">
+            <ListBox ItemsSource="{Binding Tags}" SelectedItem="{Binding SelectedTag}">
+                <ListBox.ItemTemplate><DataTemplate x:DataType="models:TagRow"><StackPanel Orientation="Horizontal" Spacing="{DynamicResource SkySpaceSm}"><TextBlock Text="{Binding Name}"/><TextBlock Text="{Binding UsageCount,StringFormat='({0})'}"/></StackPanel></DataTemplate></ListBox.ItemTemplate>
+            </ListBox>
+            <Button Grid.Row="1" Classes="text-action" HorizontalAlignment="Right" Content="{Binding ShowLabel}" Command="{Binding ShowItemsCommand}"/>
+            <ListBox Grid.Row="2" ItemsSource="{Binding FilterResults}" SelectedItem="{Binding SelectedResult}">
+                <ListBox.ItemTemplate><DataTemplate x:DataType="sdk:CatalogItem"><TextBlock Text="{Binding Path}"/></DataTemplate></ListBox.ItemTemplate>
+            </ListBox>
+            <Button Grid.Row="3" Classes="text-action" HorizontalAlignment="Right" Content="{Binding OpenLabel}" Command="{Binding NavigateToSelectedCommand}"/>
+        </Grid>
+        <StackPanel Grid.Row="1" Grid.Column="1" Spacing="{DynamicResource SkySpaceSm}">
+            <TextBlock Text="{Binding CreateLabel}"/><TextBox Text="{Binding NewTagName}"/>
+            <Button Classes="text-action" HorizontalAlignment="Right" Content="{Binding CreateLabel}" Command="{Binding CreateTagCommand}"/>
+            <Separator/>
+            <TextBlock Text="{Binding RenameLabel}"/><TextBox Text="{Binding RenameTo}"/>
+            <Button Classes="text-action" HorizontalAlignment="Right" Content="{Binding RenameLabel}" Command="{Binding RenameTagCommand}"/>
+            <Separator/>
+            <TextBlock Text="{Binding MergeLabel}"/>
+            <ComboBox ItemsSource="{Binding Tags}" SelectedItem="{Binding MergeTarget}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate><DataTemplate x:DataType="models:TagRow"><TextBlock Text="{Binding Name}"/></DataTemplate></ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button Classes="text-action" HorizontalAlignment="Right" Content="{Binding MergeLabel}" Command="{Binding MergeTagsCommand}"/>
+            <Separator/>
+            <Button Classes="text-action" HorizontalAlignment="Right" Content="{Binding DeleteLabel}" Command="{Binding DeleteTagCommand}"/>
+        </StackPanel>
+        <TextBlock Grid.Row="2" Text="{Binding StatusText}" TextWrapping="Wrap"/>
+        <Button Grid.Row="2" Grid.Column="1" Classes="text-action" HorizontalAlignment="Right" Content="{Binding CloseLabel}" Command="{Binding ConfirmCommand}"/>
+    </Grid>
+</Window>

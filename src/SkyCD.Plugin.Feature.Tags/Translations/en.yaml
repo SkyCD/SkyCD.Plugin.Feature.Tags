@@ -1,0 +1,18 @@
+tags:
+  manage: Manage tags
+  tags: Tags
+  create: New tag
+  rename: Rename tag
+  merge: Merge tags
+  delete: Delete tag
+  show: Show items
+  open: Open result
+  close: Close
+  assign: Assign tags
+  unassign: Remove tags
+  invalid_name: Enter a unique, non-empty tag name.
+  unavailable: The tag or catalog is unavailable.
+  matches: '{0} items assigned to {1}.'
+  delete_confirm: 'Delete tag {0} from all assigned items?'
+  cancel: Cancel
+  ok: OK
