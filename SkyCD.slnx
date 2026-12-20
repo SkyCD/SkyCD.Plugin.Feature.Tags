@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SkyCD.Plugin.Feature.Tags/SkyCD.Plugin.Feature.Tags.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SkyCD.Plugin.Feature.Tags.Tests/SkyCD.Plugin.Feature.Tags.Tests.csproj" />
+  </Folder>
+</Solution>

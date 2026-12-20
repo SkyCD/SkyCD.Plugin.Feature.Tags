@@ -1,0 +1,11 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="using:SkyCD.Plugin.Feature.Tags.Views" x:Class="SkyCD.Plugin.Feature.Tags.Views.SelectionWindow"
+        x:DataType="views:SelectionWindowModel" Title="{Binding Title}" Width="400" Height="340" Classes="compact" WindowStartupLocation="CenterOwner">
+    <Grid RowDefinitions="*,Auto" Margin="{DynamicResource SkyWindowPadding}" RowSpacing="{DynamicResource SkySpaceSm}">
+        <views:TagSelectionView DataContext="{Binding Selection}" />
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="{DynamicResource SkySpaceSm}">
+            <Button Classes="text-action" Content="{Binding CancelLabel}" Click="Cancel" IsCancel="True" />
+            <Button Classes="text-action" Content="{Binding OkLabel}" Click="Accept" IsDefault="True" />
+        </StackPanel>
+    </Grid>
+</Window>

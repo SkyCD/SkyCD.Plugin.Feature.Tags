@@ -1,0 +1,23 @@
+tags:
+  manage: Tvarkyti žymas
+  tags: Žymos
+  create: Nauja žyma
+  rename: Pervadinti žymą
+  merge: Sujungti žymas
+  delete: Pašalinti žymą
+  show: Rodyti elementus
+  open: Atverti rezultatą
+  close: Uždaryti
+  assign: Priskirti žymas
+  unassign: Pašalinti žymas
+  invalid_name: Įveskite unikalų, netuščią žymos pavadinimą.
+  unavailable: Žyma arba katalogas neprieinamas.
+  matches: '{0} elementų su žyma {1}.'
+  delete_confirm: 'Pašalinti žymą {0} iš visų elementų?'
+  cancel: Atšaukti
+  ok: Gerai
+  created: 'Sukurta žyma {0}.'
+  renamed: 'Žyma pervadinta į {0}.'
+  merged: 'Žymos {0} ir {1} sujungtos.'
+  deleted: 'Pašalinta žyma {0}.'
+  delete_in_use_confirm: 'Pašalinti žymą {0} iš {1} elementų?'
