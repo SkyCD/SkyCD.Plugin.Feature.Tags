@@ -25,6 +25,7 @@
     <EmbeddedResource Include="Translations/*.yaml" />
     <InternalsVisibleTo Include="SkyCD.Plugin.Feature.Tags.Tests" />
     <None Include="../../README.md;../../LICENSE" Pack="true" PackagePath="" />
+    <None Include="../../third-party-licenses/CommunityToolkit.Mvvm/*" Pack="true" PackagePath="third-party-licenses/CommunityToolkit.Mvvm/" />
   </ItemGroup>
   <Target Name="PackPluginRuntimeFiles">
     <ItemGroup>
