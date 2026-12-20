@@ -52,6 +52,7 @@ public sealed partial class TagsDialogViewModel : ObservableObject
     {
         RenameTo = value?.Name ?? string.Empty;
         FilterResults.Clear();
+        StatusText = string.Empty;
     }
 
     private void Refresh(string? id = null)
@@ -72,6 +73,7 @@ public sealed partial class TagsDialogViewModel : ObservableObject
             var tag = await store.CreateAsync(NewTagName, cancellationToken);
             NewTagName = string.Empty;
             Refresh(tag.Id);
+            StatusText = text.Format("tags.created", tag.Name);
         });
     }
 
@@ -79,14 +81,26 @@ public sealed partial class TagsDialogViewModel : ObservableObject
     private async Task RenameTagAsync()
     {
         if (SelectedTag is { } tag)
-            await ExecuteAsync(async () => { await store.RenameAsync(tag.TagId, RenameTo, cancellationToken); Refresh(tag.TagId); });
+            await ExecuteAsync(async () =>
+            {
+                var name = RenameTo.Trim();
+                await store.RenameAsync(tag.TagId, name, cancellationToken);
+                Refresh(tag.TagId);
+                StatusText = text.Format("tags.renamed", name);
+            });
     }
 
     [RelayCommand]
     private async Task MergeTagsAsync()
     {
         if (SelectedTag is { } source && MergeTarget is { } target && source.TagId != target.TagId)
-            await ExecuteAsync(async () => { await store.RemoveAsync(source.TagId, target.TagId, cancellationToken); Refresh(target.TagId); });
+            await ExecuteAsync(async () =>
+            {
+                await store.RemoveAsync(source.TagId, target.TagId, cancellationToken);
+                MergeTarget = null;
+                Refresh(target.TagId);
+                StatusText = text.Format("tags.merged", source.Name, target.Name);
+            });
     }
 
     internal Func<TagRow, Task<bool>>? ConfirmDelete { get; set; }
@@ -95,7 +109,12 @@ public sealed partial class TagsDialogViewModel : ObservableObject
     private async Task DeleteTagAsync()
     {
         if (SelectedTag is { } tag && ConfirmDelete is not null && await ConfirmDelete(tag))
-            await ExecuteAsync(async () => { await store.RemoveAsync(tag.TagId, null, cancellationToken); Refresh(); });
+            await ExecuteAsync(async () =>
+            {
+                await store.RemoveAsync(tag.TagId, null, cancellationToken);
+                Refresh();
+                StatusText = text.Format("tags.deleted", tag.Name);
+            });
     }
 
     [RelayCommand]
@@ -119,7 +138,7 @@ public sealed partial class TagsDialogViewModel : ObservableObject
 
     private async Task ExecuteAsync(Func<Task> action)
     {
-        try { await action(); StatusText = string.Empty; }
+        try { await action(); }
         catch (ArgumentException) { StatusText = text.Get("tags.invalid_name"); }
         catch (InvalidOperationException) { StatusText = text.Get("tags.unavailable"); }
     }

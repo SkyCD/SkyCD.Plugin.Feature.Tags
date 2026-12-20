@@ -66,7 +66,7 @@ public sealed class TagsPlugin : IMenuPluginCapability, IModalPluginCapability, 
             var window = new TagsWindow { DataContext = model };
             model.ConfirmDelete = tag => new ConfirmWindow
             {
-                DataContext = new ConfirmWindowModel(text.Get("tags.delete"), text.Format("tags.delete_confirm", tag.Name), text.Get("tags.cancel"), text.Get("tags.ok"))
+                DataContext = new ConfirmWindowModel(text.Get("tags.delete"), tag.UsageCount > 0 ? text.Format("tags.delete_in_use_confirm", tag.Name, tag.UsageCount) : text.Format("tags.delete_confirm", tag.Name), text.Get("tags.cancel"), text.Get("tags.ok"))
             }.ShowDialog<bool>(window);
             model.PropertyChanged += (_, args) => { if (args.PropertyName == nameof(model.DialogAccepted) && model.DialogAccepted) window.Close(); };
             using var cancellation = cancellationToken.Register(() => Dispatcher.UIThread.Post(window.Close));

@@ -16,3 +16,8 @@ tags:
   delete_confirm: 'Delete tag {0} from all assigned items?'
   cancel: Cancel
   ok: OK
+  created: 'Created tag {0}.'
+  renamed: 'Renamed tag to {0}.'
+  merged: 'Merged {0} into {1}.'
+  deleted: 'Deleted tag {0}.'
+  delete_in_use_confirm: 'Delete tag {0} and remove it from {1} assigned items?'

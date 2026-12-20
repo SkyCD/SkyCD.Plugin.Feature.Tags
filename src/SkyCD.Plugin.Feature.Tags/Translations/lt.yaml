@@ -16,3 +16,8 @@ tags:
   delete_confirm: 'Pašalinti žymą {0} iš visų elementų?'
   cancel: Atšaukti
   ok: Gerai
+  created: 'Sukurta žyma {0}.'
+  renamed: 'Žyma pervadinta į {0}.'
+  merged: 'Žymos {0} ir {1} sujungtos.'
+  deleted: 'Pašalinta žyma {0}.'
+  delete_in_use_confirm: 'Pašalinti žymą {0} iš {1} elementų?'
