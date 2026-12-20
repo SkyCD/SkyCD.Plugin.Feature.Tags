@@ -15,13 +15,13 @@ namespace SkyCD.Plugin.Feature.Tags.Tests;
 public sealed class TagStoreTests
 {
     [Fact]
-    public void ReadLegacyAssignmentsPreservesStableIdsAndIgnoresMetadata()
+    public void ReadAssignmentsPreservesStableIdsAndIgnoresMetadata()
     {
         var item = new CatalogItem("item", "file", CatalogItemKind.File)
         {
             Properties = new PropertiesCollection
             {
-                ["Tags"] = new List<string> { "tag-b", "tag-a", "tag-b" },
+                [TagStore.AssignmentsKey] = new List<string> { "tag-b", "tag-a", "tag-b" },
                 [KnownPropertyKeys.Tags] = "metadata, tags"
             }
         };
@@ -29,14 +29,13 @@ public sealed class TagStoreTests
     }
 
     [Fact]
-    public void ExplicitEmptyAssignmentsDoNotRestoreOldTagIds()
+    public void LegacyPropertyIsNotAnAssignment()
     {
         var item = new CatalogItem("item", "file", CatalogItemKind.File)
         {
             Properties = new PropertiesCollection
             {
-                ["Tags"] = new List<string> { "legacy" },
-                [TagStore.AssignmentsKey] = new List<string>()
+                ["Tags"] = new List<string> { "legacy" }
             }
         };
         Assert.Empty(TagStore.Assignments(item));

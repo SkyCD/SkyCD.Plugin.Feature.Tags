@@ -10,7 +10,7 @@ namespace SkyCD.Plugin.Feature.Tags.Views;
 
 internal sealed class TagsPropertiesTab(string title, CatalogItem entry, Func<ICatalog> openCatalog) : ICatalogItemPropertiesTab
 {
-    public string Key => "core.tags";
+    public string Key => "skycd.tags";
     public string Title => title;
     public ICatalogItemPropertiesTabInstance CreateTab() => new Instance(entry, openCatalog());
 

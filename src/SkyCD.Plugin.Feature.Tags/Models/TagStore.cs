@@ -12,7 +12,6 @@ internal sealed class TagStore(ICatalog catalog)
 {
     public const string DefinitionsKey = "skycd.tag_definitions";
     public const string AssignmentsKey = "skycd.catalog_tag_ids";
-    private const string LegacyAssignmentsKey = "Tags";
 
     public IReadOnlyList<TagDefinition> Definitions => catalog.Properties.TryGetValue(DefinitionsKey, out var value)
         ? ReadDefinitions(value) : [];
@@ -28,8 +27,7 @@ internal sealed class TagStore(ICatalog catalog)
 
     public static IReadOnlyList<string> Assignments(CatalogItem item)
     {
-        if (!item.Properties.TryGetValue(AssignmentsKey, out var value) &&
-            !item.Properties.TryGetValue(LegacyAssignmentsKey, out value))
+        if (!item.Properties.TryGetValue(AssignmentsKey, out var value))
         {
             return [];
         }
