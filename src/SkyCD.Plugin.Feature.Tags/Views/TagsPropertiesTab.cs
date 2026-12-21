@@ -3,8 +3,9 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using SkyCD.Plugin.Feature.Tags.Models;
-using SkyCD.SDK.Capabilities.Catalog;
-using SkyCD.SDK.Models;
+using SkyCD.SDK.UI.Catalog.PropertiesTabs;
+using SkyCD.SDK.Database.Catalog;
+using SkyCD.SDK.Database.Catalog.Items;
 
 namespace SkyCD.Plugin.Feature.Tags.Views;
 

@@ -9,18 +9,19 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Threading;
 using SkyCD.Plugin.Feature.Tags.Models;
 using SkyCD.Plugin.Feature.Tags.Views;
-using SkyCD.SDK.Capabilities.Catalog;
-using SkyCD.SDK.Capabilities.Menu;
-using SkyCD.SDK.Capabilities.Modal;
-using SkyCD.SDK.Capabilities.Toolbars;
-using SkyCD.SDK.Collections;
+using SkyCD.SDK.UI.Catalog.Columns;
+using SkyCD.SDK.UI.Catalog.PropertiesTabs;
+using SkyCD.SDK.UI.Menu;
+using SkyCD.SDK.UI.Modal;
+using SkyCD.SDK.UI.Toolbars;
+using SkyCD.SDK.Database.Catalog;
 using SkyCD.SDK.Localization;
-using SkyCD.SDK.Models;
-using SkyCD.SDK.Services;
+using SkyCD.SDK.Database.Catalog.Items;
+using SkyCD.SDK.FileFormats;
 
 namespace SkyCD.Plugin.Feature.Tags;
 
-public sealed class TagsPlugin : IMenuPluginCapability, IModalPluginCapability, IProvidesDetailsColumns, IProvidesPropertiesTabs, IProvidesToolbar
+public sealed class TagsPlugin : IMenuPluginCapability, IModalPluginCapability, IDetailsColumnsCapability, IPropertiesTabsCapability, IToolbarCapability
 {
     private readonly ICatalogCollection catalogs;
     private readonly ITranslationService text;

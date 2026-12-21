@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 using SkyCD.Testing;
 using System.Collections.Generic;
 using SkyCD.Plugin.Feature.Tags.Models;
-using SkyCD.SDK.Models;
-using SkyCD.SDK.Properties;
+using SkyCD.SDK.Database.Catalog.Items;
+using SkyCD.SDK.Database.Catalog.Properties;
 using Xunit;
 
 namespace SkyCD.Plugin.Feature.Tags.Tests;
