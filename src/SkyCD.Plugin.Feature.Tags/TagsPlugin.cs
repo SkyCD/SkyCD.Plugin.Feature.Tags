@@ -24,27 +24,41 @@ public sealed class TagsPlugin : IMenuPluginCapability, IModalPluginCapability, 
 {
     private readonly ICatalogCollection catalogs;
     private readonly ITranslationService text;
+    private readonly IFileFormatService? fileFormats;
     private const string Manage = "skycd.tags.manage";
     private const string Assign = "skycd.tags.assign";
     private const string Unassign = "skycd.tags.unassign";
 
-    public TagsPlugin(ICatalogCollection catalogs, ITranslationService text)
+    public TagsPlugin(ICatalogCollection catalogs, ITranslationService text, IFileFormatService? fileFormats = null)
     {
         this.catalogs = catalogs;
         this.text = text;
+        this.fileFormats = fileFormats;
         text.RegisterCatalog(new EmbeddedTranslationCatalog(typeof(TagsPlugin).Assembly, "SkyCD.Plugin.Feature.Tags.Translations."));
     }
 
     public ModalDescriptor Modal => new(Manage, text.Get("tags.manage"), 560, 480);
-    public IReadOnlyCollection<MenuContribution> MenuContributions => [new(Manage, text.Get("tags.manage"), "Tools", RequiresWritableFormat: true)];
-    public IReadOnlyCollection<MenuContribution> ContextMenuContributions =>
+    public IReadOnlyCollection<IPositionedMenuItem> MenuContributions => [CreateItem(Manage, text.Get("tags.manage"), "Tools", needsWritable: true)];
+    public IReadOnlyCollection<IPositionedMenuItem> ContextMenuContributions =>
     [
-        new(Assign, text.Get("tags.assign"), text.Get("tags.tags"), RequiresWritableFormat: true) { CanExecute = context => context.Selection.Count > 0 },
-        new(Unassign, text.Get("tags.unassign"), text.Get("tags.tags"), RequiresWritableFormat: true) { CanExecute = context => context.Selection.Count > 0 },
-        new(Manage, text.Get("tags.manage"), text.Get("tags.tags"), RequiresWritableFormat: true)
+        new PluginMenuItem("skycd.tags.menu", text.Get("tags.tags"))
+        {
+            Submenus = [CreateItem(Assign, text.Get("tags.assign"), needsWritable: true, needsSelection: true),
+                CreateItem(Unassign, text.Get("tags.unassign"), needsWritable: true, needsSelection: true),
+                CreateItem(Manage, text.Get("tags.manage"), needsWritable: true)]
+        }
     ];
-    public IReadOnlyList<ToolbarContribution> Toolbars =>
-        [new("skycd.tags", text.Get("tags.tags"), 60, [new(Manage, "ToolbarIcon.Tags")])];
+
+    private PluginMenuItem CreateItem(string id, string title, string location = "", bool needsWritable = false, bool needsSelection = false) =>
+        new(id, title, location)
+        {
+            Enabled = (_, selection) => Task.FromResult((!needsWritable || fileFormats?.DefaultWritingFormatId is not null) && (!needsSelection || selection.Count > 0)),
+            Run = (active, selection, token) => ExecuteAsync(id, active, selection, token)
+        };
+
+    public IReadOnlyList<IToolbar> Toolbars =>
+        [new PluginToolbar("skycd.tags", text.Get("tags.tags"), 60,
+            [CreateItem(Manage, text.Get("tags.manage"), needsWritable: true) with { Icon = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\"><path fill=\"#5487ac\" fill-rule=\"evenodd\" d=\"M0.5,1.5 L8.5,1.5 L15.5,8.5 L8.5,15.5 L0.5,15.5 Z M2.5,3.5 L4.5,3.5 L4.5,5.5 L2.5,5.5 Z\"/></svg>"u8.ToArray() }])];
     public IReadOnlyList<IDetailsColumn> DetailsColumns => [new TagsColumn(text.Get("tags.tags"), ReadDefinitions)];
     public IReadOnlyList<ICatalogItemPropertiesTab> GetEntryDetailsTabs(CatalogItem entry) =>
         ReadDefinitions().Count == 0 ? [] : [new TagsPropertiesTab(text.Get("tags.tags"), entry, () => catalogs.Active)];
@@ -74,7 +88,7 @@ public sealed class TagsPlugin : IMenuPluginCapability, IModalPluginCapability, 
             return new ModalOpenResult { Success = true };
         });
 
-    public async Task ExecuteMenuCommandAsync(string commandId, MenuCommandContext context, CancellationToken cancellationToken = default)
+    private async Task ExecuteAsync(string commandId, ICatalog activeCatalog, IReadOnlyCollection<CatalogItem> selectedItems, CancellationToken cancellationToken)
     {
         if (commandId == Manage)
         {
@@ -85,7 +99,7 @@ public sealed class TagsPlugin : IMenuPluginCapability, IModalPluginCapability, 
         await Dispatcher.UIThread.InvokeAsync(async () =>
         {
             if (Owner is not { } owner) return;
-            using var catalog = catalogs.Active;
+            var catalog = activeCatalog;
             var store = new TagStore(catalog);
             var model = new TagSelectionViewModel(store.Definitions.Select(tag => new TagRow(tag)).ToArray());
             var window = new SelectionWindow
@@ -94,7 +108,7 @@ public sealed class TagsPlugin : IMenuPluginCapability, IModalPluginCapability, 
             };
             using var cancellation = cancellationToken.Register(() => Dispatcher.UIThread.Post(window.Close));
             if (!await window.ShowDialog<bool>(owner)) return;
-            foreach (var selection in context.Selection)
+            foreach (var selection in selectedItems)
             {
                 var item = catalog.Items.FindById(selection.Id);
                 if (item is null) continue;
