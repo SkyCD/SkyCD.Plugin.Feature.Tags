@@ -56,8 +56,9 @@ public sealed class TagsPlugin : IMenuPluginCapability, IModalPluginCapability, 
             Run = (active, selection, token) => ExecuteAsync(id, active, selection, token)
         };
 
-    public IReadOnlyList<ToolbarContribution> Toolbars =>
-        [new("skycd.tags", text.Get("tags.tags"), 60, [new(Manage, "ToolbarIcon.Tags")])];
+    public IReadOnlyList<IToolbar> Toolbars =>
+        [new PluginToolbar("skycd.tags", text.Get("tags.tags"), 60,
+            [CreateItem(Manage, text.Get("tags.manage"), needsWritable: true) with { Icon = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\"><path fill=\"#5487ac\" fill-rule=\"evenodd\" d=\"M0.5,1.5 L8.5,1.5 L15.5,8.5 L8.5,15.5 L0.5,15.5 Z M2.5,3.5 L4.5,3.5 L4.5,5.5 L2.5,5.5 Z\"/></svg>"u8.ToArray() }])];
     public IReadOnlyList<IDetailsColumn> DetailsColumns => [new TagsColumn(text.Get("tags.tags"), ReadDefinitions)];
     public IReadOnlyList<ICatalogItemPropertiesTab> GetEntryDetailsTabs(CatalogItem entry) =>
         ReadDefinitions().Count == 0 ? [] : [new TagsPropertiesTab(text.Get("tags.tags"), entry, () => catalogs.Active)];
